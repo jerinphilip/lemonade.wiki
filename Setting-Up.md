@@ -27,8 +27,10 @@ We require MKL to run bergamot-translator on CPU, otherwise the program will cra
 ```bash
 mkdir build
 cd build
+
+# it is not required to put the binaries in /usr
 cmake .. \
-    -DCMAKE_INSTALL_PREFIX=../dist \ # it is not required to put the binaries in /usr
+    -DCMAKE_INSTALL_PREFIX=../dist \ 
     -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache 
 
 sudo make install # this will install an xml file to /usr/share/ibus/component/lemonade.xml 
