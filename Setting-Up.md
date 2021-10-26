@@ -60,7 +60,7 @@ https://github.com/jerinphilip/lemonade/blob/f33be84126cae91f209db67dd72f3488a93
 
 ## I don't have control over ibus, no idea what is happening
 
-iBus logs are set to write at `~/.lemonade/ibus.log`, which may have some useful information. The author checks for issues by using lemonade-server and lemonade-client which uses the same underlying library.
+iBus logs are set to write at `~/.lemonade/ibus.log`, which may have some useful information. The author checks for issues by using lemonade-server and lemonade-client which uses the same underlying library (some abort which might go undetected in ibus logs)
 
 ```bash
 
