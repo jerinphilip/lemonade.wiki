@@ -1,15 +1,15 @@
 
 
-## Clone the repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/jerinphilip/lemonade
 cd lemonade && git submodule update --init --recursive
 ```
 
-## Installing Dependencies
+### Installing Dependencies
 
-### From apt
+#### From apt
 
 ```bash
 apt-get install libboost-all-dev libssl-dev  # todo remove; this is temporary for WSServer
@@ -20,7 +20,7 @@ apt-get install libglib2.0-dev libibus-1.0-dev # this is required.
 
 https://github.com/eddelbuettel/mkl4deb
 
-## Building and installing lemonade ibus
+### Building and installing lemonade ibus
 
 ```bash
 mkdir build
@@ -35,7 +35,7 @@ sudo make install # this will install an xml file to /usr/share/ibus/component/l
 
 The ibus-daemon scans `/usr/share/component/ibus/` for engine xmls and loads it into its registry. Currently it seems to only read from the `/usr/share/...`, hence the need for sudo to install. Other binaries etc will be installed in `../dist` and launched.
 
-# Download models locally
+### Download models locally
 
 There's a python script which uses translate-locally's json to download models into `~/.lemonade/models` and saves the json in `~/.config/lemonade/models.json`.
 
@@ -43,7 +43,7 @@ There's a python script which uses translate-locally's json to download models i
 python3 scripts/model_manager.py
 ```
 
-# Setting up lemonade on iBus
+### Setting up lemonade on iBus
 
 Inorder for the integrated GNOME entries to be populated, I have often had to kill iBus and restart the daemon. Sometimes logging out of GNOME Session and starting again also works. 
 
