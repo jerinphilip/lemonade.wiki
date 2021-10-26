@@ -2,7 +2,7 @@
 
 Clone the repository
 
-```
+```bash
 git clone https://github.com/jerinphilip/lemonade
 cd lemonade && git submodule update --init --recursive
 
