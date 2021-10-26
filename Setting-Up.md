@@ -1,16 +1,22 @@
 
 
-Clone the repository
+## Clone the repository
 
 ```bash
 git clone https://github.com/jerinphilip/lemonade
 cd lemonade && git submodule update --init --recursive
+```
 
-apt-get install libboost-all-dev libssl-dev  # todo remove
+## Installing Dependencies
+
+### From apt
+
+```bash
+apt-get install libboost-all-dev libssl-dev  # todo remove; this is temporary for WSServer
 apt-get install libglib2.0-dev libibus-1.0-dev # this is required.
 ```
 
-# Require MKL, install following
+### Require MKL, install following
 
 https://github.com/eddelbuettel/mkl4deb
 
@@ -23,9 +29,11 @@ cmake .. \
     -DCMAKE_INSTALL_PREFIX=../dist \ # it is not required to put the binaries in /usr
     -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache 
 
-make install # this will install an xml file to /usr/share/ibus/component/lemonade.xml 
+sudo make install # this will install an xml file to /usr/share/ibus/component/lemonade.xml 
              # rest of the binaries/libs needn't pollute /usr/*
 ```
+
+The ibus-daemon scans `/usr/share/component/ibus/` for engine xmls and loads it into its registry. Currently it seems to only read from the `/usr/share/...`, hence the need for sudo to install. Other binaries etc will be installed in `../dist` and launched.
 
 # Download models locally
 
