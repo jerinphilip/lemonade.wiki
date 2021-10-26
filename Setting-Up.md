@@ -45,16 +45,22 @@ python3 scripts/model_manager.py
 
 ### Setting up lemonade on iBus
 
-Inorder for the integrated GNOME entries to be populated, I have often had to kill iBus and restart the daemon. Sometimes logging out of GNOME Session and starting again also works. 
+Inorder for the integrated GNOME entries to be populated, I have often had to kill iBus and restart the daemon. Sometimes logging out of GNOME Session and starting again is required. 
 
 ```bash
 killall ibus-daemon
 ibus-daemon -dRxv
 ```
 
+* Go to **Settings** > **Language and Region**
+
 ![Input Method Choose](https://user-images.githubusercontent.com/727292/138954048-14f67c83-5677-4c2b-b49b-9efc68335382.png)
 
+* Search for "lemonade", add it among input sources.
+
 ![image](https://user-images.githubusercontent.com/727292/138954473-ae6c8b66-96ba-4365-a253-31c3ebb4440e.png)
+
+* Now on the top-right in GNOME there'll be a drop-down allowing to choose from Input methods. Choose lemonade.
 
 ![image](https://user-images.githubusercontent.com/727292/138954544-ae8d8097-af0d-4890-a747-39957ca984fb.png)
 
