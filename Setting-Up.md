@@ -57,3 +57,17 @@ The author is working on UI via the usual ibus. Until possible the following is 
 Please change hardcode at the following and repeat install instructions :
 
 https://github.com/jerinphilip/lemonade/blob/f33be84126cae91f209db67dd72f3488a934c6ad/lemonade/ibus/lemonade_engine.cpp#L84
+
+### I don't have control over ibus, no idea what is happening
+
+iBus logs are set to write at `~/.lemonade/ibus.log`, which may have some useful information. The author checks for issues by using lemonade-server and lemonade-client which uses the same underlying library.
+
+```bash
+
+./lemonade-server --port 1618 --max-models 4 --num-workers 4 # in one window
+
+# in another-window
+./lemonade-client --url localhost:1618 --source English --target German 
+
+#^ You may spawn multiple clients and translate with multiple models in play.
+```
