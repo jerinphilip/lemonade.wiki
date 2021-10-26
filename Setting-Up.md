@@ -20,6 +20,9 @@ make install # this will install an xml file to /usr/share/ibus/component/lemona
              # rest of the binaries/libs needn't pollute /usr/*
 ```
 
+# Require MKL, install following
+
+https://github.com/eddelbuettel/mkl4deb
 
 # Download models locally
 
