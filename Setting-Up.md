@@ -28,7 +28,7 @@ https://github.com/eddelbuettel/mkl4deb
 
 There's a python script which uses translate-locally's json to download models into `~/.lemonade/models` and saves the json in `~/.config/lemonade/models.json`.
 
-```
+```bash
 python3 scripts/model_manager.py
 ```
 
@@ -36,7 +36,7 @@ python3 scripts/model_manager.py
 
 Inorder for the integrated GNOME entries to be populated, I have often had to kill iBus and restart the daemon. Sometimes logging out of GNOME Session and starting again also works. 
 
-```
+```bash
 killall ibus-daemon
 ibus-daemon -dRxv
 ```
