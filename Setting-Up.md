@@ -50,6 +50,10 @@ ibus-daemon -dRxv
 
 ![image](https://user-images.githubusercontent.com/727292/138954544-ae8d8097-af0d-4890-a747-39957ca984fb.png)
 
-Until there's a better way, to change language, please change hardcode at:
+## How do I change language directions?
+
+The author is working on UI via the usual ibus. Until possible the following is the way.
+
+Please change hardcode at the following and repeat install instructions :
 
 https://github.com/jerinphilip/lemonade/blob/f33be84126cae91f209db67dd72f3488a934c6ad/lemonade/ibus/lemonade_engine.cpp#L84
