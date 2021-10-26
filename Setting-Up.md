@@ -87,6 +87,9 @@ Please change hardcode at the following and repeat install instructions :
 
 https://github.com/jerinphilip/lemonade/blob/f33be84126cae91f209db67dd72f3488a934c6ad/lemonade/ibus/lemonade_engine.cpp#L84
 
+
+The languages are loaded from `src`, `trg` keys in entries of https://translatelocally.com/models.json. 
+
 ##### I don't have control over ibus, no idea what is happening
 
 iBus logs are set to write at `~/.lemonade/ibus.log`, which may have some useful information. The author checks for issues by using lemonade-server and lemonade-client which uses the same underlying library (some abort which might go undetected in ibus logs)
