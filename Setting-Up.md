@@ -16,9 +16,11 @@ apt-get install libboost-all-dev libssl-dev  # todo remove; this is temporary fo
 apt-get install libglib2.0-dev libibus-1.0-dev # this is required.
 ```
 
-### Require MKL, install following
+### MKL
 
-https://github.com/eddelbuettel/mkl4deb
+We require MKL to run bergamot-translator on CPU, otherwise the program will crash without any way to know. Follow instructions at:
+
+* https://github.com/eddelbuettel/mkl4deb
 
 ### Building and installing lemonade ibus
 
