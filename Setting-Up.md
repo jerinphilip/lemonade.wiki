@@ -56,9 +56,16 @@ ibus-daemon -dRxv
 
 ![Input Method Choose](https://user-images.githubusercontent.com/727292/138954048-14f67c83-5677-4c2b-b49b-9efc68335382.png)
 
-* Search for "lemonade", add it among input sources.
+* Search for "lemonade", add it among input sources. If you don't see this entry, try logging out of GNOME and back in again.
 
 ![image](https://user-images.githubusercontent.com/727292/138954473-ae6c8b66-96ba-4365-a253-31c3ebb4440e.png)
+
+You can command line verify if ibus has loaded the engine correctly by looking for it
+
+```bash
+ibus read-cache | grep "lemonade"
+```
+If there's output in the XML it means IBUS integration is aware of lemonade engine.
 
 * Now on the top-right in GNOME there'll be a drop-down allowing to choose from Input methods. Choose lemonade.
 
