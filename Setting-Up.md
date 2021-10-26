@@ -13,7 +13,7 @@ apt-get install libglib2.0-dev libibus-1.0-dev # this is required.
 mkdir build
 cd build
 cmake .. \
-    -DCMAKE_INSTALL_PREFIX=../dist \
+    -DCMAKE_INSTALL_PREFIX=../dist \ # it is not required to put the binaries in /usr
     -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache 
 
 make install # this will install an xml file to /usr/share/ibus/component/lemonade.xml 
