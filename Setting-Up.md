@@ -19,3 +19,20 @@ cmake .. \
 make install # this will install an xml file to /usr/share/ibus/component/lemonade.xml 
              # rest of the binaries/libs needn't pollute /usr/*
 ```
+
+
+# Download models locally
+
+There's a python script which uses translate-locally's json to download models into `~/.lemonade/models` and saves the json in `~/.config/lemonade/models.json`.
+
+```
+python3 scripts/model_manager.py
+```
+
+# Setting up lemonade on iBus
+
+![Input Method Choose](https://user-images.githubusercontent.com/727292/138954048-14f67c83-5677-4c2b-b49b-9efc68335382.png)
+
+![image](https://user-images.githubusercontent.com/727292/138954473-ae6c8b66-96ba-4365-a253-31c3ebb4440e.png)
+
+![image](https://user-images.githubusercontent.com/727292/138954544-ae8d8097-af0d-4890-a747-39957ca984fb.png)
