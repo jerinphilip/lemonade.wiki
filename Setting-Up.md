@@ -107,3 +107,5 @@ sudo make install
 killall ibus-daemon; ibus-daemon -dRxv # Kill existing, respawn
 # Choose from menu items again.
 ```
+
+![image](https://user-images.githubusercontent.com/727292/138954544-ae8d8097-af0d-4890-a747-39957ca984fb.png)
