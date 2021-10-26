@@ -8,8 +8,15 @@ cd lemonade && git submodule update --init --recursive
 
 apt-get install libboost-all-dev libssl-dev  # todo remove
 apt-get install libglib2.0-dev libibus-1.0-dev # this is required.
+```
 
+# Require MKL, install following
 
+https://github.com/eddelbuettel/mkl4deb
+
+## Building and installing lemonade ibus
+
+```bash
 mkdir build
 cd build
 cmake .. \
@@ -19,10 +26,6 @@ cmake .. \
 make install # this will install an xml file to /usr/share/ibus/component/lemonade.xml 
              # rest of the binaries/libs needn't pollute /usr/*
 ```
-
-# Require MKL, install following
-
-https://github.com/eddelbuettel/mkl4deb
 
 # Download models locally
 
