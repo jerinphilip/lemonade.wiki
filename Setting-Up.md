@@ -73,7 +73,10 @@ If there's output in the XML it means IBUS integration is aware of lemonade engi
 
 ![image](https://user-images.githubusercontent.com/727292/138954544-ae8d8097-af0d-4890-a747-39957ca984fb.png)
 
-## How do I change language directions?
+
+### TroubleShooting
+
+##### How do I change language directions?
 
 The author is working on UI via the usual ibus. Until possible the following is the way.
 
@@ -81,7 +84,7 @@ Please change hardcode at the following and repeat install instructions :
 
 https://github.com/jerinphilip/lemonade/blob/f33be84126cae91f209db67dd72f3488a934c6ad/lemonade/ibus/lemonade_engine.cpp#L84
 
-## I don't have control over ibus, no idea what is happening
+##### I don't have control over ibus, no idea what is happening
 
 iBus logs are set to write at `~/.lemonade/ibus.log`, which may have some useful information. The author checks for issues by using lemonade-server and lemonade-client which uses the same underlying library (some abort which might go undetected in ibus logs)
 
@@ -95,7 +98,7 @@ iBus logs are set to write at `~/.lemonade/ibus.log`, which may have some useful
 #^ You may spawn multiple clients and translate with multiple models in play.
 ```
 
-## I rebuilt the code and installed, how do I get the engine to work with new binary?
+##### I rebuilt the code and installed, how do I get the engine to work with new binary?
 
 ```
 sudo make install
