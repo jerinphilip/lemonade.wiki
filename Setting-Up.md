@@ -45,7 +45,7 @@ The ibus-daemon scans `/usr/share/component/ibus/` for engine xmls and loads it 
 There's a python script which uses translate-locally's json to download models into `~/.lemonade/models` and saves the json in `~/.config/lemonade/models.json`.
 
 ```bash
-python3 scripts/model_manager.py
+python3 scripts/model_manager.py fetch
 ```
 
 ### Setting up lemonade on iBus
