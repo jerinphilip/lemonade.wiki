@@ -42,10 +42,70 @@ The ibus-daemon scans `/usr/share/component/ibus/` for engine xmls and loads it 
 
 ### Download models locally
 
-There's a python script which uses translate-locally's json to download models into `~/.lemonade/models` and saves the json in `~/.config/lemonade/models.json`.
+It's easier to use the python-module to download models etc required into your local machine:
+
+You can find the minimal python-bindings to create a local-translation service
+in [bindings/python](./bindings/python) folder. 
+It is recommended to use a virtual-environment for installation. To install:
 
 ```bash
-python3 scripts/model_manager.py fetch
+python3 setup.py bdist_wheel
+python3 -m pip install --force-reinstall dist/bergamot-*.whl
+```
+
+In addition to bindings to the library which you may use for-your use-cases, a
+command-line interface is provided along with an entry-point which you may use
+to download models, and translate input text as demonstrated below.
+
+```bash
+$ $ bergamot download
+Getting inventory from https://translatelocally.com/models.json....Done.
+Downloading and extracting cs-en-base into .../home/jerin/.local/share/lemonade/models/csen.student.base Done.
+Downloading and extracting cs-en-tiny into .../home/jerin/.local/share/lemonade/models/csen.student.tiny11 Done.
+Downloading and extracting en-cs-base into .../home/jerin/.local/share/lemonade/models/encs.student.base Done.
+Downloading and extracting en-cs-tiny into .../home/jerin/.local/share/lemonade/models/encs.student.tiny11 Done.
+Downloading and extracting en-de-base into .../home/jerin/.local/share/lemonade/models/ende.student.base Done.
+Downloading and extracting en-de-tiny into .../home/jerin/.local/share/lemonade/models/ende.student.tiny11 Done.
+Downloading and extracting es-en-tiny into .../home/jerin/.local/share/lemonade/models/esen.student.tiny11 Done.
+Downloading and extracting en-es-tiny into .../home/jerin/.local/share/lemonade/models/enes.student.tiny11 Done.
+Downloading and extracting et-en-tiny into .../home/jerin/.local/share/lemonade/models/eten.student.tiny11 Done.
+Downloading and extracting en-et-tiny into .../home/jerin/.local/share/lemonade/models/enet.student.tiny11 Done.
+Downloading and extracting is-en-tiny into .../home/jerin/.local/share/lemonade/models/isen.student.tiny11 Done.
+Downloading and extracting nb-en-tiny into .../home/jerin/.local/share/lemonade/models/nben.student.tiny11 Done.
+Downloading and extracting nn-en-tiny into .../home/jerin/.local/share/lemonade/models/nnen.student.tiny11 Done.
+Downloading and extracting de-en-base into .../home/jerin/.local/share/lemonade/models/deen.student.base Done.
+Downloading and extracting de-en-tiny into .../home/jerin/.local/share/lemonade/models/deen.student.tiny11 Done.
+```
+
+List available models:
+
+```bash
+$ bergamot ls
+The following models are available:
+
+    1. cs-en-base Czech-English base
+    2. cs-en-tiny Czech-English tiny
+    3. en-cs-base English-Czech base
+    4. en-cs-tiny English-Czech tiny
+    5. en-de-base English-German base
+    6. en-de-tiny English-German tiny
+    7. es-en-tiny Spanish-English tiny
+    8. en-es-tiny English-Spanish tiny
+    9. et-en-tiny Estonian-English tiny
+   10. en-et-tiny English-Estonian tiny
+   11. is-en-tiny Icelandic-English tiny
+   12. nb-en-tiny Norwegian (Bokmal)-English tiny
+   13. nn-en-tiny Norwegian (Nynorsk)-English tiny
+   14. de-en-base German-English base
+   15. de-en-tiny German-English tiny
+```
+
+Run a local translation to check if any issues:
+
+```bash
+$ echo "Hello World." | bergamot translate -m en-de-tiny # translate from stdin
+Hallo Welt.
+
 ```
 
 ### Setting up lemonade on iBus
@@ -81,14 +141,10 @@ If there's output in the XML it means IBUS integration is aware of lemonade engi
 
 ##### How do I change language directions?
 
-The author is working on UI via the usual ibus. Until possible the following is the way.
+Use the UI on top-right corner in GNOME. 
 
-Please change hardcode at the following and repeat install instructions :
+![image](https://user-images.githubusercontent.com/727292/147886051-973d7647-a2c2-4f15-83ba-353244462353.png)
 
-https://github.com/jerinphilip/lemonade/blob/f33be84126cae91f209db67dd72f3488a934c6ad/lemonade/ibus/lemonade_engine.cpp#L84
-
-
-The languages are loaded from `src`, `trg` keys in entries of https://translatelocally.com/models.json. 
 
 ##### I don't have control over ibus, no idea what is happening
 
