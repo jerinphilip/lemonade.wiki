@@ -12,7 +12,6 @@ cd lemonade && git submodule update --init --recursive
 #### From apt
 
 ```bash
-apt-get install libboost-all-dev libssl-dev  # todo remove; this is temporary for WSServer
 apt-get install libglib2.0-dev libibus-1.0-dev # this is required.
 ```
 
