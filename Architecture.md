@@ -1,6 +1,0 @@
-
-
-# Bergamot CLI
-
-
-# IBus
