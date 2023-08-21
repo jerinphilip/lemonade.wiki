@@ -24,17 +24,9 @@ We require MKL to run bergamot-translator on CPU, otherwise the program will cra
 ### Building and installing lemonade ibus
 
 ```bash
-mkdir build
-cd build
-
-# it is not required to put the binaries in /usr
-cmake .. \
-    -DCMAKE_INSTALL_PREFIX=../dist \ 
-    -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache 
-
-make -j2
-sudo make install # this will install an xml file to /usr/share/ibus/component/lemonade.xml 
-             # rest of the binaries/libs needn't pollute /usr/*
+cmake -B build -S $PWD 
+cmake --build build --target all
+cd build && sudo make install 
 ```
 
 The ibus-daemon scans `/usr/share/component/ibus/` for engine xmls and loads it into its registry. Currently it seems to only read from the `/usr/share/...`, hence the need for sudo to install. Other binaries etc will be installed in `../dist` and launched.
