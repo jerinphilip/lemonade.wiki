@@ -147,23 +147,21 @@ Use the UI on top-right corner in GNOME.
 
 ##### I don't have control over ibus, no idea what is happening
 
-iBus logs are set to write at `~/.lemonade/ibus.log`, which may have some useful information. The author checks for issues by using lemonade-server and lemonade-client which uses the same underlying library (some abort which might go undetected in ibus logs)
+iBus logs are set to write at `$HOME/.ibus-engine-lemonade.log`, which may have some useful information. The author checks for issues by using in translation component by using a test-executable.
 
 ```bash
-
-./lemonade-server --port 1618 --max-models 4 --num-workers 4 # in one window
-
-# in another-window
-./lemonade-client --url localhost:1618 --source English --target German 
-
-#^ You may spawn multiple clients and translate with multiple models in play.
+./build/lemonade/test real < data/samples.txt
+./build/lemonade/test fake < data/samples.txt
 ```
+
+The above provide access to the translator / mock translator that is used by lemonade-engine during runtime.
 
 ##### I rebuilt the code and installed, how do I get the engine to work with new binary?
 
-```
+```bash
 sudo make install
-killall ibus-daemon; ibus-daemon -dRxv # Kill existing, respawn
+killall ibus-daemon; # Kill existing,
+ibus-daemon -dRxv; # respawn
 # Choose from menu items again.
 ```
 
