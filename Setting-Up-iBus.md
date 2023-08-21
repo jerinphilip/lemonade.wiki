@@ -15,11 +15,15 @@ cd lemonade && git submodule update --init --recursive
 apt-get install libglib2.0-dev libibus-1.0-dev # this is required.
 ```
 
-#### MKL
+#### BLAS
 
-We require MKL to run bergamot-translator on CPU, otherwise the program will crash without any way to know. Follow instructions at:
+Some provider is required to provide sgemm. There are several ways to achieve this, one option is given below:
 
-* https://github.com/eddelbuettel/mkl4deb
+```
+sudo apt-get install libopenblas-dev
+```
+
+You may chose intel MKL or OneDNN alternatively. A recent cmake (>3.18) should detect and configure this correctly.
 
 ### Building and installing lemonade ibus
 
