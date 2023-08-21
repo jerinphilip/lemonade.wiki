@@ -41,20 +41,17 @@ The ibus-daemon scans `/usr/share/component/ibus/` for engine xmls and loads it 
 
 ### Download models locally
 
-It's easier to use the python-module to download models etc required into your local machine:
-
-You can find the minimal python-bindings to create a local-translation service
-in [bindings/python](./bindings/python) folder. 
-It is recommended to use a virtual-environment for installation. To install:
+It's easier to use the python-module to download models etc required into your local machine. Prebuilt python wheels are available:
 
 ```bash
-python3 setup.py bdist_wheel
-python3 -m pip install --force-reinstall dist/bergamot-*.whl
+# Install `bergamot` CLI via pip.
+python3 -m pip install bergamot -f  https://github.com/jerinphilip/bergamot-translator/releases/expanded_assets/latest
+
+# Download en-de-tiny and de-en-tiny models.
+bergamot download -m en-de-tiny
+bergamot download -m de-en-tiny
 ```
 
-In addition to bindings to the library which you may use for-your use-cases, a
-command-line interface is provided along with an entry-point which you may use
-to download models, and translate input text as demonstrated below.
 
 ```bash
 $ $ bergamot download
